@@ -2,13 +2,11 @@ let audioCtx = null;
 let silenciado = false;
 let historial = [];
 
-// Referencias a los botones
 const btnSilencio = document.getElementById("btnSilencio");
 const btnMoneda = document.getElementById("btnMoneda");
 const btnDados = document.getElementById("btnDados");
 const btnLimpiar = document.getElementById("btnLimpiar");
 
-// Asignar eventos de clic de forma limpia
 btnSilencio.addEventListener("click", alternarSilencio);
 btnMoneda.addEventListener("click", lanzarMoneda);
 btnDados.addEventListener("click", lanzarDados);
@@ -16,7 +14,7 @@ btnLimpiar.addEventListener("click", limpiarHistorial);
 
 function alternarSilencio() {
     silenciado = !silenciado;
-    btnSilencio.innerText = silenciado ? "🔇 Sonido: OFF" : "🔊 Sonido: ON";
+    btnSilencio.innerText = silenciado ? "🔇 OFF" : "🔊 ON";
 }
 
 function iniciarAudio() {
@@ -36,8 +34,8 @@ function sonidoMoneda(esFinal = false) {
     const ahora = audioCtx.currentTime;
 
     osc.type = "sine";
-    osc.frequency.setValueAtTime(esFinal ? 1800 : 1200, ahora);
-    osc.frequency.exponentialRampToValueAtTime(esFinal ? 2600 : 1600, ahora + 0.12);
+    osc.frequency.setValueAtTime(esFinal ? 1900 : 1200, ahora);
+    osc.frequency.exponentialRampToValueAtTime(esFinal ? 2700 : 1650, ahora + 0.12);
 
     gain.gain.setValueAtTime(0.15, ahora);
     gain.gain.exponentialRampToValueAtTime(0.001, ahora + (esFinal ? 0.35 : 0.12));
@@ -57,7 +55,7 @@ function sonidoGolpeDado(esFinal = false) {
     const ahora = audioCtx.currentTime;
 
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(esFinal ? 180 : 240, ahora);
+    osc.frequency.setValueAtTime(esFinal ? 170 : 250, ahora);
     osc.frequency.exponentialRampToValueAtTime(45, ahora + 0.08);
 
     gain.gain.setValueAtTime(esFinal ? 0.35 : 0.2, ahora);
@@ -77,10 +75,7 @@ function agregarAlHistorial(texto) {
         second: "2-digit"
     });
     historial.unshift({ texto, hora: horaActual });
-
-    if (historial.length > 10) {
-        historial.pop();
-    }
+    if (historial.length > 10) historial.pop();
     renderizarHistorial();
 }
 
@@ -104,34 +99,38 @@ function limpiarHistorial() {
 }
 
 function lanzarMoneda() {
-    const icono = document.getElementById("iconoMoneda");
+    const moneda = document.getElementById("moneda3D");
     const cajaResultado = document.getElementById("resMoneda");
 
     btnMoneda.disabled = true;
-    cajaResultado.innerText = "Girando...";
-    icono.classList.remove("girar-moneda");
-    void icono.offsetWidth;
-    icono.classList.add("girar-moneda");
+    cajaResultado.innerText = "En el aire...";
+
+    // Elegir resultado antes para animar hacia la cara correcta
+    const esCara = Math.random() < 0.5;
+    const resultado = esCara ? "Cara" : "Cruz";
+
+    moneda.classList.remove("animar-moneda-cara", "animar-moneda-cruz");
+    void moneda.offsetWidth;
+    moneda.classList.add(esCara ? "animar-moneda-cara" : "animar-moneda-cruz");
 
     sonidoMoneda(false);
-    setTimeout(() => sonidoMoneda(false), 180);
-    setTimeout(() => sonidoMoneda(false), 360);
+    setTimeout(() => sonidoMoneda(false), 220);
+    setTimeout(() => sonidoMoneda(false), 440);
 
     setTimeout(() => {
         sonidoMoneda(true);
-        const opciones = ["Cara", "Cruz"];
-        const resultado = opciones[Math.floor(Math.random() * opciones.length)];
-        cajaResultado.innerText = `Salió: ${resultado}`;
+        cajaResultado.innerHTML = `Resultado: <strong>${resultado}</strong>`;
         agregarAlHistorial(`🪙 Moneda: <strong>${resultado}</strong>`);
         btnMoneda.disabled = false;
-    }, 600);
+    }, 900);
 }
 
 function lanzarDados() {
     const cantidad = parseInt(document.getElementById("cantidad").value);
     const caras = parseInt(document.getElementById("caras").value);
     const cajaResultado = document.getElementById("resDados");
-    const icono = document.getElementById("iconoDado");
+    const dado = document.getElementById("dado3D");
+    const valorVisual = document.getElementById("valorDadoVisual");
 
     if (isNaN(cantidad) || cantidad < 1 || cantidad > 50) {
         cajaResultado.innerHTML = `<span class="error">⚠️ Ingresa entre 1 y 50 dados.</span>`;
@@ -143,18 +142,26 @@ function lanzarDados() {
     }
 
     btnDados.disabled = true;
-    cajaResultado.innerText = "Lanzando...";
-    icono.classList.remove("agitar-dado");
-    void icono.offsetWidth;
-    icono.classList.add("agitar-dado");
+    cajaResultado.innerText = "Rodando...";
+
+    dado.classList.remove("animar-dado");
+    void dado.offsetWidth;
+    dado.classList.add("animar-dado");
+
+    // Efecto de video: cambiar números rápidamente mientras el dado rueda
+    const intervaloVisual = setInterval(() => {
+        valorVisual.innerText = Math.floor(Math.random() * caras) + 1;
+    }, 65);
 
     sonidoGolpeDado(false);
-    setTimeout(() => sonidoGolpeDado(false), 130);
-    setTimeout(() => sonidoGolpeDado(false), 260);
-    setTimeout(() => sonidoGolpeDado(false), 380);
+    setTimeout(() => sonidoGolpeDado(false), 180);
+    setTimeout(() => sonidoGolpeDado(false), 360);
+    setTimeout(() => sonidoGolpeDado(false), 540);
 
     setTimeout(() => {
+        clearInterval(intervaloVisual);
         sonidoGolpeDado(true);
+
         let resultados = [];
         let suma = 0;
 
@@ -164,8 +171,11 @@ function lanzarDados() {
             suma += tiro;
         }
 
-        cajaResultado.innerHTML = `Resultados: [${resultados.join(", ")}]<br>Suma total: ${suma}`;
+        // Mostrar en el dado el primer resultado (o el único si lanzaste 1 dado)
+        valorVisual.innerText = resultados[0];
+
+        cajaResultado.innerHTML = `Tiros: [${resultados.join(", ")}] — Total: <strong>${suma}</strong>`;
         agregarAlHistorial(`🎲 ${cantidad}d${caras}: [${resultados.join(", ")}] = <strong>${suma}</strong>`);
         btnDados.disabled = false;
-    }, 500);
+    }, 750);
 }
