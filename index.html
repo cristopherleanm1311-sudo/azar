@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Completo de Dados y Moneda</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="cabecera">
+        <h1>🎲 Simulador de Azar</h1>
+        <button id="btnSilencio" class="btn-icono">🔊 Sonido: ON</button>
+    </div>
+
+    <!-- Sección Moneda -->
+    <div class="seccion">
+        <div id="iconoMoneda" class="icono-animado">🪙</div><br>
+        <button id="btnMoneda" class="principal">Lanzar Moneda</button>
+        <div id="resMoneda" class="resultado"></div>
+    </div>
+
+    <!-- Sección Dados -->
+    <div class="seccion">
+        <div id="iconoDado" class="icono-animado">🎲</div>
+        <div class="controles">
+            <div>
+                <label for="cantidad">Dados:</label><br>
+                <input type="number" id="cantidad" value="2" min="1" max="50">
+            </div>
+            <div>
+                <label for="caras">Caras:</label><br>
+                <input type="number" id="caras" value="6" min="2" max="100">
+            </div>
+        </div>
+        <button id="btnDados" class="principal">Lanzar Dados</button>
+        <div id="resDados" class="resultado"></div>
+    </div>
+
+    <!-- Sección Historial -->
+    <div class="seccion">
+        <div class="historial-cabecera">
+            <h2>📜 Últimos lanzamientos</h2>
+            <button id="btnLimpiar" class="btn-icono">Limpiar</button>
+        </div>
+        <ul id="listaHistorial">
+            <div class="vacio">Aún no hay tiradas registradas.</div>
+        </ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
