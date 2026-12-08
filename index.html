@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador Completo de Dados y Moneda</title>
+    <title>Simulador 3D de Dados y Moneda</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,31 +11,40 @@
 <div class="contenedor">
     <div class="cabecera">
         <h1>🎲 Simulador de Azar</h1>
-        <button id="btnSilencio" class="btn-icono">🔊 Sonido: ON</button>
+        <button id="btnSilencio" class="btn-icono">🔊 ON</button>
     </div>
 
-    <!-- Sección Moneda -->
+    <!-- Sección Moneda 3D -->
     <div class="seccion">
-        <div id="iconoMoneda" class="icono-animado">🪙</div><br>
+        <div class="escenario">
+            <div id="moneda3D" class="moneda">
+                <div class="cara-moneda cara-frente">CARA</div>
+                <div class="cara-moneda cara-reverso">CRUZ</div>
+            </div>
+        </div>
         <button id="btnMoneda" class="principal">Lanzar Moneda</button>
-        <div id="resMoneda" class="resultado"></div>
+        <div id="resMoneda" class="resultado">Presiona para lanzar</div>
     </div>
 
-    <!-- Sección Dados -->
+    <!-- Sección Dados 3D -->
     <div class="seccion">
-        <div id="iconoDado" class="icono-animado">🎲</div>
+        <div class="escenario">
+            <div id="dado3D" class="dado">
+                <span id="valorDadoVisual">6</span>
+            </div>
+        </div>
         <div class="controles">
-            <div>
-                <label for="cantidad">Dados:</label><br>
+            <div class="campo">
+                <label for="cantidad">Dados</label>
                 <input type="number" id="cantidad" value="2" min="1" max="50">
             </div>
-            <div>
-                <label for="caras">Caras:</label><br>
+            <div class="campo">
+                <label for="caras">Caras</label>
                 <input type="number" id="caras" value="6" min="2" max="100">
             </div>
         </div>
         <button id="btnDados" class="principal">Lanzar Dados</button>
-        <div id="resDados" class="resultado"></div>
+        <div id="resDados" class="resultado">Configura y lanza</div>
     </div>
 
     <!-- Sección Historial -->
